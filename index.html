@@ -4,21 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>김만기 — 개발자 포트폴리오</title>
-  <meta name="description" content="사용자 경험을 고민하는 개발자 김만기의 포트폴리오" />
+  <meta name="description" content="외부 API와 실시간 데이터를 안정적인 서비스로 만드는 풀스택 개발자 김만기의 포트폴리오" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="nav">
     <div class="container nav__inner">
       <a href="#top" class="nav__logo">김만기<span>.</span></a>
-      <nav>
+      <nav aria-label="주 메뉴">
         <ul class="nav__links">
-          <li><a href="#about">소개</a></li>
-          <li><a href="#skills">기술</a></li>
           <li><a href="#projects">프로젝트</a></li>
-          <li><a href="#experience">활동</a></li>
+          <li><a href="#skills">기술</a></li>
+          <li><a href="#about">소개</a></li>
           <li><a href="#contact">연락처</a></li>
         </ul>
       </nav>
@@ -26,142 +26,62 @@
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero container">
+  <main id="main">
+    <!-- Hero: 누구인가 / 무엇을 했나 / 어떤 증거가 있나 -->
+    <section id="top" class="hero container">
       <p class="hero__eyebrow">Full-stack · Web &amp; Mobile Developer</p>
       <h1 class="hero__title">
-        실시간 데이터와 AI를<br />
-        <span class="accent">쓸 수 있는 서비스</span>로 만드는<br />
+        외부 API와 실시간 데이터를<br />
+        <span class="accent">멈추지 않는 서비스</span>로 만드는<br />
         개발자 김만기입니다.
       </h1>
       <p class="hero__desc">
-        주식 모의투자 웹 서비스와 레시피 추천 Android 앱은 팀으로, 친구 일정 매칭 앱은 혼자 만들며
-        프론트엔드부터 백엔드, 배포 자동화까지 직접 맡아 왔습니다.
+        증권사 시세로 주문을 체결하는 웹 서비스, 냉장고 재료로 요리를 추천하는 앱,
+        친구와 빈 시간을 맞추는 앱을 만들었습니다. 화면부터 서버·배포까지 맡고,
+        문제를 만나면 원인과 해결 과정을 기록으로 남깁니다.
       </p>
       <div class="hero__cta">
-        <a href="#projects" class="btn btn--primary">프로젝트 보기</a>
-        <a href="#contact" class="btn btn--ghost">연락하기</a>
+        <a href="#projects" class="btn btn--primary">프로젝트 Case Study 보기</a>
+        <a href="https://github.com/kmk-123" target="_blank" rel="noopener" class="btn btn--ghost">GitHub ↗</a>
       </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="section container reveal">
-      <h2 class="section__title"><span>01</span> 소개</h2>
-      <div class="about">
-        <div class="about__text">
-          <p>
-            안녕하세요! 저는 <strong>외부 API와 실시간 데이터를 다루는 서비스</strong>를 좋아하는 개발자입니다.
-            증권사 API의 실시간 호가로 주문을 체결하고, 여러 AI 모델로 뉴스를 분석해
-            사용자에게 보여주는 기능을 직접 설계하고 구현했습니다.
-          </p>
-          <p>
-            화면만 만드는 데서 멈추지 않고, 느린 부분은 캐시와 번들 최적화로 개선하고
-            반복되는 빌드·배포는 GitHub Actions로 자동화하는 등
-            <strong>서비스가 끝까지 잘 돌아가게 만드는 일</strong>에 관심이 많습니다.
-          </p>
-        </div>
-        <ul class="about__facts">
-          <li><span>주력</span>React · TypeScript · FastAPI</li>
-          <li><span>관심사</span>실시간 데이터, AI 연동, 성능 최적화</li>
-          <li><span>현재</span>새로운 기회를 찾는 중</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills" class="section container reveal">
-      <h2 class="section__title"><span>02</span> 기술 스택</h2>
-      <div class="skills">
-        <div class="skills__group">
-          <h3>Frontend</h3>
-          <ul class="tags">
-            <li>JavaScript</li><li>TypeScript</li><li>React</li><li>Vite</li><li>HTML/CSS</li>
-          </ul>
-        </div>
-        <div class="skills__group">
-          <h3>Mobile</h3>
-          <ul class="tags">
-            <li>React Native</li><li>Expo · EAS</li><li>Zustand</li><li>Android (Gradle)</li>
-          </ul>
-        </div>
-        <div class="skills__group">
-          <h3>Backend</h3>
-          <ul class="tags">
-            <li>Python FastAPI</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Firebase (Auth · Firestore · FCM · Functions)</li>
-          </ul>
-        </div>
-        <div class="skills__group">
-          <h3>Infra · AI · Tools</h3>
-          <ul class="tags">
-            <li>AWS EC2 · Lambda</li><li>GitHub Actions</li><li>Git</li><li>LLM API (Claude · Gemini · CLOVA)</li>
-          </ul>
-        </div>
-      </div>
+      <ul class="proof" aria-label="주요 성과">
+        <li><b>210.9KB → 87.7KB</b>모이고 첫 화면 JS (gzip)</li>
+        <li><b>APK 자동 배포 2개 앱</b>main 푸시 → 빌드 → 배포</li>
+        <li><b>1인 기획·개발 1개 앱</b>ADR로 기술 결정 기록</li>
+      </ul>
     </section>
 
     <!-- Projects -->
     <section id="projects" class="section container reveal">
-      <h2 class="section__title"><span>03</span> 프로젝트</h2>
-      <div class="filters" role="tablist">
-        <button class="filter is-active" data-filter="all">전체</button>
-        <button class="filter" data-filter="web">웹</button>
-        <button class="filter" data-filter="mobile">모바일</button>
-      </div>
+      <h2 class="section__title"><span>01</span> 프로젝트</h2>
       <div class="projects">
-        <article class="card" data-category="web">
-          <a class="card__thumb thumb--web" href="demo/moigo/" aria-label="모이고 화면 둘러보기">
-            <div class="browser">
+        <article class="card">
+          <a class="card__thumb thumb--web" href="demo/moigo/" aria-label="모이고 실제 화면 둘러보기">
+            <div class="browser" aria-hidden="true">
               <div class="browser__bar"><i></i><i></i><i></i><span>moigo · AI 추천</span></div>
-              <div class="browser__view"><img src="images/moigo.webp" alt="모이고 AI 종목 추천 화면" loading="lazy" /></div>
+              <div class="browser__view"><img src="images/moigo.webp" alt="" loading="lazy" /></div>
             </div>
             <span class="thumb__cta">화면 둘러보기 →</span>
           </a>
           <div class="card__body">
-            <p class="card__meta">팀 프로젝트 · 2026.09 — 2026.11 · 웹</p>
+            <p class="card__meta">팀 프로젝트(3명) · 2026.09 — 2026.11 · 웹</p>
             <h3>모이고 (Moigo)</h3>
-            <p>AI 뉴스 분석 기반 국내 주식 모의투자 웹 서비스. 실시간 시세·호가로 주문을 체결하고, 여러 AI 모델이 뉴스를 분석해 종목 인사이트를 제공합니다.</p>
-            <ul class="card__role">
-              <li>토스증권 Open API 연동: 실시간 호가·시세 표시, 호가 기반 주문 체결과 미체결 지정가 주문 처리</li>
-              <li>가격 데이터를 백그라운드에서 동기화하는 캐시 테이블 설계로 외부 API 호출 부담 감소</li>
-              <li>뉴스 탭: 여러 언론사가 다룬 핵심 이슈를 묶고 AI가 판단한 호재/악재 배지 표시</li>
-              <li>커뮤니티 피드(글·좋아요·댓글), Firebase Google 로그인 + JWT 인증</li>
-              <li>첫 화면 번들 축소, 이벤트 루프 블로킹·중복 체결 버그 수정 등 성능·안정성 개선</li>
-            </ul>
-            <ul class="tags tags--sm"><li>React</li><li>TypeScript</li><li>Vite</li><li>FastAPI</li><li>PostgreSQL</li><li>Firebase</li><li>LLM API</li></ul>
+            <p>AI 뉴스 분석 기반 국내 주식 모의투자 웹 서비스. 실시간 시세·호가로 주문을 체결합니다.</p>
+            <dl class="card__problem">
+              <dt>문제</dt><dd>요청마다 증권사 API를 기다려 느리고, 같은 호가로 주문이 중복 체결됨</dd>
+              <dt>해결</dt><dd>30초 주기 시세 캐시 동기화, 회차별 호가 잔량 차감, 첫 화면 JS 58% 축소</dd>
+            </dl>
+            <ul class="tags tags--sm"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li><li>LLM API</li></ul>
             <div class="card__links">
-              <a href="demo/moigo/" class="card__demo">화면 둘러보기 →</a>
+              <a href="case/moigo.html" class="card__case">Case Study 읽기 →</a>
+              <a href="demo/moigo/" class="card__demo">화면 둘러보기</a>
               <a href="https://github.com/puri0822-new/moigo" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="card" data-category="mobile">
-          <a class="card__thumb thumb--app" href="demo/yorijori/" aria-label="요리조리 앱 직접 눌러보기">
-            <img src="images/yorijori-icon.webp" alt="요리조리 앱 아이콘" loading="lazy" />
-            <span class="thumb__cta">앱 직접 눌러보기 →</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">팀 프로젝트 · 2026.03 — 2026.06 · Android</p>
-            <h3>요리조리</h3>
-            <p>냉장고 속 재료를 관리하고, 가진 재료로 만들 수 있는 요리를 추천해주는 Android 앱. AI 채팅으로 레시피를 물어볼 수 있습니다.</p>
-            <ul class="card__role">
-              <li>냉장고 재료 선택 → 레시피 찾기 기능, 유통기한이 지난 재료는 추천에서 자동 제외</li>
-              <li>레시피에 사용한 재료를 골라 냉장고에서 차감하고 탭 간 상태 즉시 동기화</li>
-              <li>AI 채팅 기록 저장 및 로그인 동기화, 닉네임 설정</li>
-              <li>GitHub Actions로 APK 빌드 → GitHub Releases 자동 배포 파이프라인 구축</li>
-            </ul>
-            <ul class="tags tags--sm"><li>React Native</li><li>Expo</li><li>Node.js</li><li>Express</li><li>AWS EC2 · Lambda</li><li>GitHub Actions</li></ul>
-            <div class="card__links">
-              <a href="demo/yorijori/" class="card__demo">앱 눌러보기 →</a>
-              <a href="https://github.com/puri0822/FRAME_-" target="_blank" rel="noopener">GitHub ↗</a>
-              <a href="https://github.com/puri0822/FRAME_-/releases/latest" target="_blank" rel="noopener">APK 다운로드 ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card" data-category="mobile">
-          <a class="card__thumb thumb--cal" href="https://github.com/kmk-123/app-programming-ai" target="_blank" rel="noopener" aria-label="친구 스케줄 매칭 GitHub 보기">
+        <article class="card">
+          <a class="card__thumb thumb--cal" href="case/schedule.html" aria-label="친구 스케줄 매칭 Case Study 읽기">
             <div class="phone" aria-hidden="true">
               <div class="phone__head">6월 <b>모임 잡기</b></div>
               <div class="phone__grid">
@@ -174,67 +94,125 @@
               </div>
               <div class="phone__btn">초대 보내기</div>
             </div>
-            <span class="thumb__cta">GitHub에서 보기 →</span>
+            <span class="thumb__cta">Case Study →</span>
           </a>
           <div class="card__body">
-            <p class="card__meta">개인 프로젝트 · 2026.05 — 2026.06 · Android</p>
+            <p class="card__meta">개인 프로젝트(1인) · 2026.05 — 2026.06 · Android</p>
             <h3>친구 스케줄 매칭</h3>
-            <p>각자의 일정을 등록해두면 날짜별로 시간이 되는 친구를 한눈에 보여주고, 초대·응답·채팅까지 이어지는 약속 잡기 앱. 기획부터 배포까지 혼자 맡았습니다.</p>
-            <ul class="card__role">
-              <li>고정(매주 반복)·일회성 일정 등록과 월간 캘린더, 날짜 선택 시 친구별 가능 여부 자동 표시</li>
-              <li>초대 수락/거절/보류와 사유 입력, Cloud Functions + FCM으로 초대자에게 푸시 알림</li>
-              <li>수락한 사람끼리 채팅방 자동 생성, Firestore 실시간 메시지와 보안 규칙 설계</li>
-              <li>화면·상태·도메인·데이터를 나눈 계층 구조와 Zustand 상태 관리</li>
-              <li>main 푸시 시 EAS로 APK 빌드 → GitHub Releases·Firebase App Distribution 자동 배포</li>
-            </ul>
-            <ul class="tags tags--sm"><li>React Native</li><li>Expo</li><li>Zustand</li><li>Firebase</li><li>Cloud Functions</li><li>GitHub Actions</li></ul>
+            <p>일정을 등록해두면 날짜별로 시간이 되는 친구를 보여주고, 초대·응답·채팅까지 이어지는 앱.</p>
+            <dl class="card__problem">
+              <dt>문제</dt><dd>단톡방에서 "언제 돼?"를 묻고 답을 모으는 데 시간이 오래 걸림</dd>
+              <dt>해결</dt><dd>고정·일회성 일정으로 가능 여부 자동 계산, 수락자끼리 채팅방 자동 생성</dd>
+            </dl>
+            <ul class="tags tags--sm"><li>React Native</li><li>Zustand</li><li>Firebase</li><li>Cloud Functions</li></ul>
             <div class="card__links">
+              <a href="case/schedule.html" class="card__case">Case Study 읽기 →</a>
               <a href="https://github.com/kmk-123/app-programming-ai" target="_blank" rel="noopener">GitHub ↗</a>
-              <a href="https://github.com/kmk-123/app-programming-ai/releases/latest" target="_blank" rel="noopener">APK 다운로드 ↗</a>
+              <a href="https://github.com/kmk-123/app-programming-ai/releases/latest" target="_blank" rel="noopener">APK ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card__thumb thumb--app" href="demo/yorijori/" aria-label="요리조리 앱 직접 눌러보기">
+            <img src="images/yorijori-icon.webp" alt="" loading="lazy" />
+            <span class="thumb__cta">앱 직접 눌러보기 →</span>
+          </a>
+          <div class="card__body">
+            <p class="card__meta">팀 프로젝트(4명) · 2026.03 — 2026.06 · Android</p>
+            <h3>요리조리</h3>
+            <p>냉장고 속 재료를 관리하고, 가진 재료로 만들 수 있는 요리를 추천하는 앱. AI 채팅으로 레시피를 묻습니다.</p>
+            <dl class="card__problem">
+              <dt>문제</dt><dd>레시피에서 쓴 재료를 빼면 냉장고 재료가 통째로 사라지는 버그</dd>
+              <dt>해결</dt><dd>화면 상태 기준으로 차감 후 저장, 탭 포커스 시 재동기화, APK 배포 자동화</dd>
+            </dl>
+            <ul class="tags tags--sm"><li>React Native</li><li>Expo</li><li>Express</li><li>AWS</li><li>GitHub Actions</li></ul>
+            <div class="card__links">
+              <a href="case/yorijori.html" class="card__case">Case Study 읽기 →</a>
+              <a href="demo/yorijori/" class="card__demo">앱 눌러보기</a>
+              <a href="https://github.com/puri0822/FRAME_-" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience" class="section container reveal">
-      <h2 class="section__title"><span>04</span> 교육 & 활동</h2>
-      <ol class="timeline">
+    <!-- Skills: 어디에 썼는지 -->
+    <section id="skills" class="section container reveal">
+      <h2 class="section__title"><span>02</span> 기술 스택</h2>
+      <ul class="skill-rows">
         <li>
-          <time>2026.09 — 2026.11</time>
-          <div>
-            <h3>모이고 (Moigo) · 팀 프로젝트</h3>
-            <p>AI 뉴스 분석 기반 주식 모의투자 웹 서비스 개발 (React · FastAPI)</p>
-          </div>
+          <h3>FRONTEND</h3>
+          <p class="stack">React · TypeScript · Vite</p>
+          <p>페이지별 코드 분할, 폴링 제어, 키보드 접근성 — <a href="case/moigo.html">모이고</a></p>
         </li>
         <li>
-          <time>2026.05 — 2026.06</time>
-          <div>
-            <h3>친구 스케줄 매칭 · 개인 프로젝트</h3>
-            <p>친구와 빈 시간을 맞춰 약속을 잡는 Android 앱 1인 개발 (React Native · Firebase)</p>
-          </div>
+          <h3>MOBILE</h3>
+          <p class="stack">React Native · Expo · Zustand</p>
+          <p>4계층 구조, 실시간 구독 해제 관리 — <a href="case/schedule.html">스케줄 매칭</a>, <a href="case/yorijori.html">요리조리</a></p>
         </li>
         <li>
-          <time>2026.03 — 2026.06</time>
-          <div>
-            <h3>요리조리 · 팀 프로젝트</h3>
-            <p>냉장고 재료 기반 레시피 추천 Android 앱 개발 (React Native · AWS)</p>
-          </div>
+          <h3>BACKEND</h3>
+          <p class="stack">FastAPI · PostgreSQL · Node.js/Express</p>
+          <p>시세 캐시 동기화, 주문 체결 루프, JWT 인증 — <a href="case/moigo.html">모이고</a></p>
         </li>
         <li>
-          <time>학력</time>
-          <div>
-            <h3>신구대학교 · 컴퓨터소프트웨어과</h3>
-          </div>
+          <h3>FIREBASE</h3>
+          <p class="stack">Auth · Firestore · FCM · Cloud Functions</p>
+          <p>보안 규칙, 초대 푸시 알림, 실시간 채팅 — <a href="case/schedule.html">스케줄 매칭</a></p>
         </li>
-      </ol>
+        <li>
+          <h3>INFRA · CI</h3>
+          <p class="stack">GitHub Actions · EAS · AWS EC2 · Lambda</p>
+          <p>푸시하면 APK 빌드·배포, 비밀값은 Secrets로 주입 — <a href="case/yorijori.html">요리조리</a>, <a href="case/schedule.html">스케줄 매칭</a></p>
+        </li>
+        <li>
+          <h3>AI</h3>
+          <p class="stack">LLM API (Claude · Gemini · CLOVA)</p>
+          <p>뉴스 이슈 묶음과 호재/악재 판단 — <a href="case/moigo.html">모이고</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- About: 어떻게 일하는가 -->
+    <section id="about" class="section container reveal">
+      <h2 class="section__title"><span>03</span> 소개</h2>
+      <p class="about__lead">
+        "기능이 된다"에서 멈추지 않고, 느리거나 깨지는 지점을 찾아 원인부터 고치는 개발자입니다.
+      </p>
+      <ul class="work-way">
+        <li>
+          <h3>IDENTITY</h3>
+          <strong>외부 API와 실시간 데이터</strong>
+          <p>증권사 시세, Firestore 실시간 구독처럼 내가 통제할 수 없는 데이터를 안정적으로 다루는 일에 관심이 많습니다.</p>
+        </li>
+        <li>
+          <h3>METHOD</h3>
+          <strong>증상 → 원인 → 해결 → 재발 방지</strong>
+          <p>버그를 고치면 커밋 메시지에 무엇이 왜 깨졌고 어떻게 막았는지 적습니다. 이 사이트의 Case Study도 그 기록에서 나왔습니다.</p>
+        </li>
+        <li>
+          <h3>COLLABORATION</h3>
+          <strong>팀 2번, 혼자 1번</strong>
+          <p>팀에서는 프론트·백엔드·배포를 나눠 맡았고, 혼자 만든 앱에서는 기획서·WBS·ADR로 결정 과정을 남겼습니다.</p>
+        </li>
+        <li>
+          <h3>GROWTH</h3>
+          <strong>기능 구현에서 품질까지</strong>
+          <p>첫 팀 프로젝트에서는 기능과 배포 자동화에 집중했고, 다음 프로젝트에서는 성능·보안·접근성 개선까지 맡았습니다.</p>
+        </li>
+      </ul>
+      <ul class="about__facts about__facts--row">
+        <li><span>학력</span>신구대학교 컴퓨터소프트웨어과</li>
+        <li><span>주력</span>React · TypeScript · FastAPI · React Native</li>
+        <li><span>현재</span>새로운 기회를 찾는 중</li>
+      </ul>
     </section>
 
     <!-- Contact -->
     <section id="contact" class="section container reveal contact">
-      <h2 class="section__title"><span>05</span> 연락처</h2>
-      <p class="contact__lead">함께 일하고 싶으시거나 궁금한 점이 있다면 편하게 연락 주세요.</p>
+      <h2 class="section__title"><span>04</span> 연락처</h2>
+      <p class="contact__lead">프로젝트와 개발 경험에 대해 이야기 나누고 싶습니다. 편하게 연락 주세요.</p>
       <a class="contact__email" href="mailto:manki2003@gmail.com">manki2003@gmail.com</a>
       <ul class="contact__links">
         <li><a href="https://github.com/kmk-123" target="_blank" rel="noopener">GitHub ↗</a></li>

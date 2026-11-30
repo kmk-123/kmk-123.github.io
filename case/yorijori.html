@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>요리조리 Case Study — 김만기</title>
+  <meta name="description" content="냉장고 재료 기반 레시피 추천 앱 요리조리에서 맡은 역할, 상태 동기화 버그 해결, APK 배포 자동화 과정" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo">김만기<span>.</span></a>
+      <nav aria-label="Case Study 목차">
+        <ul class="nav__links">
+          <li><a href="#overview">개요</a></li>
+          <li><a href="#role">역할</a></li>
+          <li><a href="#architecture">구조</a></li>
+          <li><a href="#troubleshooting">문제 해결</a></li>
+          <li><a href="#result">결과</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="다크 모드 전환">◐</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero container">
+      <a class="case-hero__back" href="../index.html#projects">← 프로젝트 목록</a>
+      <p class="hero__eyebrow">CASE STUDY 03 · ANDROID</p>
+      <h1>요리조리</h1>
+      <p class="case-hero__summary">
+        냉장고 속 재료를 관리하고, 가진 재료로 만들 수 있는 요리를 추천하는 Android 앱입니다. AI 채팅으로 레시피를 물어볼 수 있습니다.
+      </p>
+      <dl class="case-meta">
+        <div><dt>기간</dt><dd>2026.03 — 2026.06</dd></div>
+        <div><dt>팀</dt><dd>4명</dd></div>
+        <div><dt>내 역할</dt><dd>앱 기능 · 배포 자동화</dd></div>
+        <div><dt>스택</dt><dd>React Native · Express · AWS</dd></div>
+      </dl>
+      <div class="hero__cta">
+        <a href="../demo/yorijori/" class="btn btn--primary">앱 직접 눌러보기</a>
+        <a href="https://github.com/puri0822/FRAME_-" target="_blank" rel="noopener" class="btn btn--ghost">GitHub ↗</a>
+        <a href="https://github.com/puri0822/FRAME_-/releases/latest" target="_blank" rel="noopener" class="btn btn--ghost">APK ↗</a>
+      </div>
+    </section>
+
+    <section id="overview" class="case-section container">
+      <h2><span>01</span>개요</h2>
+      <p class="lead">"냉장고에 있는 걸로 뭘 해 먹지?"에 답하는 앱.</p>
+      <div class="two-col">
+        <div class="box">
+          <h3>사용자가 하는 일</h3>
+          <ul class="dots">
+            <li>냉장고 재료를 유통기한과 함께 등록·관리</li>
+            <li>재료를 골라 만들 수 있는 레시피 찾기</li>
+            <li>요리에 쓴 재료를 냉장고에서 빼기</li>
+            <li>AI 채팅으로 레시피 질문</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>기술적으로 어려웠던 점</h3>
+          <ul class="dots">
+            <li>재료 목록이 화면 상태 · 기기 저장소 · 서버 세 곳에 있어 서로 어긋나기 쉬움</li>
+            <li>여러 탭이 같은 재료 목록을 보고 고침</li>
+            <li>팀원이 매번 직접 빌드하지 않고도 최신 APK를 받을 수 있어야 함</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="role" class="case-section container">
+      <h2><span>02</span>내 역할</h2>
+      <p class="lead">팀 4명 중 재료·레시피 흐름의 앱 기능과 배포 자동화를 맡았습니다.</p>
+      <div class="two-col">
+        <div class="box box--mine">
+          <h3>내가 맡은 일</h3>
+          <ul class="dots">
+            <li>냉장고 재료 선택 → 레시피 찾기, 유통기한이 지난 재료는 추천에서 자동 제외</li>
+            <li>레시피에 사용한 재료를 골라 냉장고에서 차감, 탭 간 상태 동기화</li>
+            <li>AI 채팅 기록 저장과 로그인 동기화, 닉네임 설정</li>
+            <li>GitHub Actions로 APK 빌드 → GitHub Releases 자동 배포</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>이 페이지를 쓴 기준</h3>
+          <ul class="dots">
+            <li>서버·인증·영수증 인식 등 팀원이 구현한 부분은 구조 설명에만 적었습니다.</li>
+            <li>문제 해결 사례는 제가 작성한 커밋에 기록된 내용입니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="case-section container">
+      <h2><span>03</span>구조</h2>
+      <p class="lead">재료 목록은 앱 메모리 → 기기 파일 → 서버 순서로 저장됩니다.</p>
+      <div class="flow">
+        <div class="flow__node"><small>APP</small><b>React Native (Expo)</b><p>탭: 냉장고 · 레시피 찾기 · AI 채팅. 재료 목록은 메모리 store와 기기 파일에 저장</p></div>
+        <span class="flow__arrow" aria-hidden="true">→</span>
+        <div class="flow__node"><small>API</small><b>Express on EC2</b><p>레시피 · 냉장고 · 카테고리 · 채팅 기록 · 유튜브 라우트</p></div>
+        <span class="flow__arrow" aria-hidden="true">→</span>
+        <div class="flow__node"><small>DB</small><b>MySQL</b><p>레시피, 사용자별 냉장고, 채팅 기록</p></div>
+      </div>
+      <p class="flow-note">AWS Lambda: 로그인 인증, 영수증 이미지 → Bedrock Vision → 식재료 목록 · 배포: GitHub Actions → Gradle → GitHub Releases</p>
+    </section>
+
+    <section id="troubleshooting" class="case-section container">
+      <h2><span>04</span>문제 해결</h2>
+      <p class="lead">세 곳에 나뉜 상태를 맞추는 문제와, 로컬에선 되던 빌드가 CI에서 깨지는 문제였습니다.</p>
+
+      <article class="trouble">
+        <h3>① 사용한 재료를 빼면 냉장고 재료가 통째로 사라짐</h3>
+        <ol>
+          <li><b>SYMPTOM</b>레시피 화면에서 쓴 재료만 골라 지웠는데 냉장고 전체가 비었다.</li>
+          <li><b>CAUSE</b>차감할 목록을 화면이 들고 있는 상태가 아니라 기기 파일에서 다시 읽어 계산했다. 파일이 화면 상태와 어긋나 있으면 잘못된 목록으로 덮어썼다.</li>
+          <li><b>ACTION</b>메모리 store(<code>getFridgeItems</code>)를 기준으로 계산해 store를 먼저 바꾸고, 파일 저장은 그 뒤에 한다.</li>
+          <li><b>PREVENT</b>냉장고 탭이 바뀔 때마다 store에 반영해 store가 항상 기준 상태가 되게 했다.</li>
+        </ol>
+      </article>
+
+      <article class="trouble">
+        <h3>② 레시피 탭에서 뺀 재료가 냉장고 탭에 남아 있음</h3>
+        <ol>
+          <li><b>SYMPTOM</b>재료를 뺀 뒤 냉장고 탭으로 가도 예전 목록이 보였다.</li>
+          <li><b>CAUSE</b>냉장고 탭은 처음 마운트될 때만 저장소를 읽었고, 탭 전환으로는 다시 그려지지 않았다.</li>
+          <li><b>ACTION</b><code>useFocusEffect</code>로 탭에 들어올 때마다 저장소와 다시 동기화한다.</li>
+          <li><b>PREVENT</b>다른 탭이 바꿀 수 있는 데이터는 포커스 시점에 다시 읽는 방식으로 통일했다.</li>
+        </ol>
+      </article>
+
+      <article class="trouble">
+        <h3>③ 로컬에선 되던 빌드와 로그인이 CI 빌드에서 깨짐</h3>
+        <ol>
+          <li><b>SYMPTOM</b>Linux 빌드 환경(EAS · GitHub Actions)에서 빌드가 실패했고, 빌드된 APK에서는 구글 로그인이 안 됐다.</li>
+          <li><b>CAUSE</b>Windows 전용 패키지(<code>lightningcss</code> 바이너리)와 Windows JDK 경로가 설정에 들어 있었고, <code>.env</code>는 gitignore라 Google Client ID가 빠졌다.</li>
+          <li><b>ACTION</b>Windows 전용 의존성과 경로를 제거하고, 워크플로에서 환경변수를 주입했다.</li>
+          <li><b>PREVENT</b>로컬 환경에 기대던 설정을 저장소와 Secrets로 옮겨, 누가 푸시해도 같은 APK가 나온다.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section id="result" class="case-section container">
+      <h2><span>05</span>결과</h2>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric__value">push → APK</div>
+          <p>main 브랜치에 푸시하면 GitHub Actions가 APK를 빌드해 Releases에 올립니다. 팀원과 사용자는 Releases 페이지에서 최신 버전을 받습니다.</p>
+        </div>
+        <div class="metric">
+          <div class="metric__value">기준 상태 1곳</div>
+          <p>재료 목록의 기준을 메모리 store 하나로 정하고, 파일·서버는 그 결과를 저장하는 쪽으로 역할을 나눴습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section container">
+      <nav class="case-next" aria-label="다른 Case Study">
+        <a href="schedule.html"><small>← 이전 Case Study</small><b>친구 스케줄 매칭</b></a>
+        <a href="../index.html#projects"><small>목록으로 →</small><b>전체 프로젝트</b></a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year"></span> 김만기. All rights reserved.</p>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>

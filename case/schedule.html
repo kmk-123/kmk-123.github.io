@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>친구 스케줄 매칭 Case Study — 김만기</title>
+  <meta name="description" content="1인 개발 Android 앱 친구 스케줄 매칭의 기획, 구조, 기술 결정, 문제 해결 과정" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo">김만기<span>.</span></a>
+      <nav aria-label="Case Study 목차">
+        <ul class="nav__links">
+          <li><a href="#overview">개요</a></li>
+          <li><a href="#role">역할</a></li>
+          <li><a href="#architecture">구조</a></li>
+          <li><a href="#decisions">결정</a></li>
+          <li><a href="#troubleshooting">문제 해결</a></li>
+          <li><a href="#result">검증·배포</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="다크 모드 전환">◐</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero container">
+      <a class="case-hero__back" href="../index.html#projects">← 프로젝트 목록</a>
+      <p class="hero__eyebrow">CASE STUDY 02 · ANDROID</p>
+      <h1>친구 스케줄 매칭</h1>
+      <p class="case-hero__summary">
+        각자의 일정을 등록해두면 날짜별로 시간이 되는 친구를 한눈에 보여주고, 초대·응답·채팅까지 이어지는 약속 잡기 앱입니다.
+      </p>
+      <dl class="case-meta">
+        <div><dt>기간</dt><dd>2026.05 — 2026.06</dd></div>
+        <div><dt>팀</dt><dd>1인</dd></div>
+        <div><dt>내 역할</dt><dd>기획 · 개발 · 배포 전체</dd></div>
+        <div><dt>스택</dt><dd>React Native · Firebase</dd></div>
+      </dl>
+      <div class="hero__cta">
+        <a href="https://github.com/kmk-123/app-programming-ai/releases/latest" target="_blank" rel="noopener" class="btn btn--primary">APK 받기 ↗</a>
+        <a href="https://github.com/kmk-123/app-programming-ai" target="_blank" rel="noopener" class="btn btn--ghost">GitHub ↗</a>
+      </div>
+    </section>
+
+    <section id="overview" class="case-section container">
+      <h2><span>01</span>개요 — 어떤 불편을 풀었나</h2>
+      <p class="lead">"언제 돼?" 한 마디로 시작해 모든 답을 모을 때까지 기다리는 시간을 줄이고 싶었습니다.</p>
+      <div class="two-col">
+        <div class="box">
+          <h3>기존 방식의 문제</h3>
+          <ul class="dots">
+            <li>단톡방에서 모든 답장을 취합하는 데 오래 걸린다</li>
+            <li>매번 한가한지 일일이 물어봐야 해서 묻는 쪽도 답하는 쪽도 번거롭다</li>
+            <li>사적인 대화에 밀려 모임 관련 내용을 다시 찾기 어렵다</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>핵심 흐름</h3>
+          <ul class="dots">
+            <li>고정(매주 반복) · 일회성 일정 등록</li>
+            <li>날짜를 고르면 친구별 가능 여부 자동 표시</li>
+            <li>초대 → 수락 / 거절·보류(사유 입력) → 초대자에게 푸시 알림</li>
+            <li>수락한 사람끼리 채팅방 자동 생성</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="role" class="case-section container">
+      <h2><span>02</span>역할 — 혼자서 끝까지</h2>
+      <p class="lead">기획서 작성부터 배포 파이프라인까지 직접 맡았습니다.</p>
+      <div class="two-col">
+        <div class="box box--mine">
+          <h3>계획</h3>
+          <ul class="dots">
+            <li>기획서: 비전, 사용자 시나리오 3개, MoSCoW 우선순위</li>
+            <li>WBS로 일정 계획, ADR로 기술 결정 기록</li>
+          </ul>
+        </div>
+        <div class="box box--mine">
+          <h3>구현 · 운영</h3>
+          <ul class="dots">
+            <li>앱 전체 화면과 상태 관리, Firestore 데이터 설계와 보안 규칙</li>
+            <li>Cloud Functions로 초대 푸시 알림 발송</li>
+            <li>GitHub Actions로 APK 빌드 → GitHub Release · Firebase App Distribution 배포</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="case-section container">
+      <h2><span>03</span>구조 — Firebase를 한 계층 안에 가둔다</h2>
+      <p class="lead">상위 계층은 하위 계층에만 의존하고, Firebase 코드는 Data 계층에만 있습니다.</p>
+      <div class="flow">
+        <div class="flow__node"><small>PRESENTATION</small><b>화면 · 컴포넌트</b><p>렌더링과 사용자 입력만 담당</p></div>
+        <span class="flow__arrow" aria-hidden="true">→</span>
+        <div class="flow__node"><small>APPLICATION</small><b>Zustand store</b><p>auth · schedule · friend · invite · chat으로 기능별 분리</p></div>
+        <span class="flow__arrow" aria-hidden="true">→</span>
+        <div class="flow__node"><small>DOMAIN</small><b>엔티티 · 서비스</b><p>외부 의존성 없는 순수 함수 (가능 여부 계산 등)</p></div>
+        <span class="flow__arrow" aria-hidden="true">→</span>
+        <div class="flow__node"><small>DATA</small><b>Repository</b><p>Firestore 읽기/쓰기, 도메인 타입으로 변환</p></div>
+      </div>
+      <p class="flow-note">서버: Firebase Auth · Firestore(보안 규칙) · FCM · Cloud Functions v2 · Crashlytics</p>
+      <pre class="code" style="margin-top:20px"><span class="c">// domain/services/scheduleService.ts — 날짜의 일정을 고르는 순수 함수</span>
+export function getSchedulesForDate(schedules: Schedule[], dateStr: string) {
+  const dow = new Date(dateStr).getDay();
+  return schedules.filter(s =&gt;
+    (s.isRecurring &amp;&amp; s.daysOfWeek?.includes(dow)) ||  <span class="c">// 고정: 요일 매칭</span>
+    (!s.isRecurring &amp;&amp; s.date === dateStr)              <span class="c">// 일회성: 날짜 매칭</span>
+  );
+}</pre>
+    </section>
+
+    <section id="decisions" class="case-section container">
+      <h2><span>04</span>기술 결정 (ADR)</h2>
+      <p class="lead">개발 중 남긴 ADR의 대안과 결정에, 실제로 겪은 단점을 덧붙였습니다.</p>
+
+      <article class="decision">
+        <h3>ADR-0001 · 모바일 프레임워크: React Native</h3>
+        <dl>
+          <div><dt>OPTIONS</dt><dd>Flutter (Dart를 새로 배워야 함), 네이티브 Swift/Kotlin (1인 개발로는 비현실적)</dd></div>
+          <div class="is-key"><dt>DECISION</dt><dd>JavaScript 경험을 살리고, iOS/Android 단일 코드베이스, Firebase SDK 공식 지원</dd></div>
+          <div><dt>TRADE-OFF</dt><dd>네이티브 빌드 설정(AGP 버전 등) 문제를 직접 맞춰야 했다</dd></div>
+        </dl>
+      </article>
+
+      <article class="decision">
+        <h3>ADR-0002 · 상태 관리: Zustand</h3>
+        <dl>
+          <div><dt>OPTIONS</dt><dd>Redux Toolkit (보일러플레이트 과다), React Context (리렌더링 최적화 어려움)</dd></div>
+          <div class="is-key"><dt>DECISION</dt><dd>API가 단순하고 설정 코드가 적으며, 기능별 store로 도메인 관심사를 나누기 쉬움</dd></div>
+          <div><dt>TRADE-OFF</dt><dd>구독 해제 같은 부수 효과를 store가 직접 관리해야 한다 (아래 ①)</dd></div>
+        </dl>
+      </article>
+
+      <article class="decision">
+        <h3>ADR-0003 · 백엔드: Firebase</h3>
+        <dl>
+          <div><dt>OPTIONS</dt><dd>Supabase (채팅 기능에 추가 작업 필요), 직접 서버 (운영 부담)</dd></div>
+          <div class="is-key"><dt>DECISION</dt><dd>인증·DB·실시간 채팅·푸시를 한 플랫폼에서, 무료 티어로 충분, 서버 운영 불필요</dd></div>
+          <div><dt>TRADE-OFF</dt><dd>권한 검증을 서버 코드 대신 Firestore 보안 규칙으로 꼼꼼히 써야 한다</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section id="troubleshooting" class="case-section container">
+      <h2><span>05</span>문제 해결</h2>
+      <p class="lead">구현하며 실제로 부딪힌 문제 세 가지입니다.</p>
+
+      <article class="trouble">
+        <h3>① 화면을 오갈수록 같은 데이터가 여러 번 갱신됨</h3>
+        <ol>
+          <li><b>SYMPTOM</b>화면 이동 후 돌아오면 업데이트가 중복으로 일어났다.</li>
+          <li><b>CAUSE</b>Firestore <code>onSnapshot</code> 리스너를 화면이 사라질 때 해제하지 않았다.</li>
+          <li><b>ACTION</b>store에 unsubscribe 함수를 저장하고, 화면 unmount 시 명시적으로 해제했다.</li>
+          <li><b>PREVENT</b>실시간 구독은 항상 해제 함수와 짝으로 store에 둔다.</li>
+        </ol>
+      </article>
+
+      <article class="trouble">
+        <h3>② CI 빌드에 필요한 비밀 파일을 저장소에 둘 수 없음</h3>
+        <ol>
+          <li><b>SYMPTOM</b>API 키가 든 <code>google-services.json</code> 없이는 CI에서 빌드가 안 된다.</li>
+          <li><b>CAUSE</b>민감 정보라 저장소에 커밋할 수 없다.</li>
+          <li><b>ACTION</b>GitHub Secrets에 Base64로 저장하고, CI에서 디코딩해 파일을 만든다.</li>
+          <li><b>PREVENT</b>비밀값은 저장소 밖에서만 관리하는 흐름이 파이프라인에 고정됐다.</li>
+        </ol>
+      </article>
+
+      <article class="trouble">
+        <h3>③ Firestore 데이터와 도메인 타입이 맞지 않아 컴파일 오류</h3>
+        <ol>
+          <li><b>SYMPTOM</b>TypeScript strict 모드에서 타입 오류가 났다.</li>
+          <li><b>CAUSE</b>Firestore의 <code>DocumentData</code>를 도메인 엔티티로 그대로 썼다.</li>
+          <li><b>ACTION</b>Repository마다 명시적 변환 함수를 두었다.</li>
+          <li><b>PREVENT</b>계층 경계에서 타입이 한 번 검사되어, 상위 계층은 Firestore 타입을 모른다.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section id="result" class="case-section container">
+      <h2><span>06</span>검증 · 배포</h2>
+      <p class="lead">핵심 계산은 순수 함수로 테스트하고, 전체 흐름은 실기기에서 확인했습니다.</p>
+      <div class="two-col">
+        <div class="box">
+          <h3>단위 테스트 시나리오</h3>
+          <ul class="dots">
+            <li>고정 일정(월·수·금) 등록 → 해당 요일 마킹</li>
+            <li>일회성 일정 등록 → 해당 날짜만 마킹</li>
+            <li>빈 배열 입력 → 빈 결과</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>실기기 E2E 확인</h3>
+          <ul class="dots">
+            <li>회원가입 → 일정 등록 → 캘린더 마킹</li>
+            <li>친구 요청·초대가 상대 수신함에 즉시 반영</li>
+            <li>초대 수락 → 채팅방 생성 → 실시간 메시지</li>
+            <li>거절 사유가 초대자에게 전달, 타인 데이터 접근은 보안 규칙이 거부</li>
+          </ul>
+        </div>
+      </div>
+      <div class="metrics" style="margin-top:16px">
+        <div class="metric">
+          <div class="metric__value">push → APK</div>
+          <p>main에 푸시하면 EAS로 APK를 빌드해 GitHub Release와 Firebase App Distribution에 올립니다. README의 QR 코드로 바로 설치할 수 있습니다.</p>
+        </div>
+        <div class="metric">
+          <div class="metric__value">운영 대비</div>
+          <p>Crashlytics로 실사용 중 충돌을 자동 수집합니다. 실기기 테스트 피드백을 반영해 UI를 한 차례 개선했습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section container">
+      <nav class="case-next" aria-label="다른 Case Study">
+        <a href="moigo.html"><small>← 이전 Case Study</small><b>모이고</b></a>
+        <a href="yorijori.html"><small>다음 Case Study →</small><b>요리조리</b></a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year"></span> 김만기. All rights reserved.</p>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>모이고 Case Study — 김만기</title>
+  <meta name="description" content="AI 뉴스 분석 기반 주식 모의투자 서비스 모이고에서 맡은 역할, 기술 결정, 문제 해결 과정" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo">김만기<span>.</span></a>
+      <nav aria-label="Case Study 목차">
+        <ul class="nav__links">
+          <li><a href="#overview">개요</a></li>
+          <li><a href="#role">역할</a></li>
+          <li><a href="#architecture">구조</a></li>
+          <li><a href="#decisions">결정</a></li>
+          <li><a href="#troubleshooting">문제 해결</a></li>
+          <li><a href="#result">결과</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="다크 모드 전환">◐</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero container">
+      <a class="case-hero__back" href="../index.html#projects">← 프로젝트 목록</a>
+      <p class="hero__eyebrow">CASE STUDY 01 · WEB</p>
+      <h1>모이고 (Moigo)</h1>
+      <p class="case-hero__summary">
+        AI가 뉴스를 분석해 종목 인사이트를 주고, 실시간 시세·호가로 주문을 체결하는 국내 주식 모의투자 웹 서비스입니다.
+      </p>
+      <dl class="case-meta">
+        <div><dt>기간</dt><dd>2026.09 — 2026.11</dd></div>
+        <div><dt>팀</dt><dd>3명</dd></div>
+        <div><dt>내 역할</dt><dd>풀스택 (시세·체결·성능)</dd></div>
+        <div><dt>스택</dt><dd>React · FastAPI · PostgreSQL</dd></div>
+      </dl>
+      <div class="hero__cta">
+        <a href="../demo/moigo/" class="btn btn--primary">실제 화면 둘러보기</a>
+        <a href="https://github.com/puri0822-new/moigo" target="_blank" rel="noopener" class="btn btn--ghost">GitHub ↗</a>
+      </div>
+    </section>
+
+    <section id="overview" class="case-section container">
+      <h2><span>01</span>개요 — 무엇을, 왜 만들었나</h2>
+      <p class="lead">실제 시장 데이터로, 돈을 잃을 걱정 없이 투자를 연습하는 서비스.</p>
+      <div class="two-col">
+        <div class="box">
+          <h3>사용자가 하는 일</h3>
+          <ul class="dots">
+            <li>실시간 시세와 호가를 보고 매수·매도, 지정가 주문</li>
+            <li>여러 언론사 뉴스를 이슈별로 묶은 요약과 호재/악재 판단 보기</li>
+            <li>AI 종목 추천, 수익률 랭킹, 커뮤니티 피드</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>기술적으로 어려웠던 점</h3>
+          <ul class="dots">
+            <li>외부 증권사 API는 호출 제한(429)과 토큰 만료가 있어 요청마다 부르면 느리고 불안정</li>
+            <li>체결은 여러 주문이 같은 호가를 동시에 바라보는 문제</li>
+            <li>백그라운드 루프(시세·체결·알림)와 API 요청이 한 서버에서 함께 돌아감</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="role" class="case-section container">
+      <h2><span>02</span>내 역할 — 팀 작업과 분리해서</h2>
+      <p class="lead">팀 3명 중 시세·주문 체결 흐름과 성능·보안 개선을 주로 맡았습니다.</p>
+      <div class="two-col">
+        <div class="box box--mine">
+          <h3>내가 맡은 일</h3>
+          <ul class="dots">
+            <li>토스증권 Open API 연동, 시세 캐시 테이블과 30초 주기 동기화 설계</li>
+            <li>호가 기반 주문 체결, 미체결 지정가 주문 처리</li>
+            <li>뉴스 탭: 이슈 묶음과 AI 호재/악재 배지</li>
+            <li>커뮤니티 피드, Firebase Google 로그인 + JWT 인증</li>
+            <li>성능 개선(번들·쿼리), 보안 강화, UI 접근성 점검 반영</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>이 페이지를 쓴 기준</h3>
+          <ul class="dots">
+            <li>팀원이 구현한 기능은 내 성과로 적지 않았습니다.</li>
+            <li>아래 결정과 문제 해결은 모두 제가 작성한 커밋에 기록된 내용입니다.</li>
+            <li>수치는 직접 측정한 것만, 측정 조건과 함께 적었습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="case-section container">
+      <h2><span>03</span>구조 — 요청이 외부 API를 기다리지 않게</h2>
+      <p class="lead">사용자 요청은 DB만 읽고, 외부 API 호출은 백그라운드 루프가 전담합니다.</p>
+      <div class="flow">
+        <div class="flow__node"><small>CLIENT</small><b>React + Vite</b><p>페이지별 코드 분할, 탭이 가려지면 폴링 중지</p></div>
+        <span class="flow__arrow" aria-hidden="true">→</span>
+        <div class="flow__node"><small>API</small><b>FastAPI 라우터</b><p>주문·종목·포트폴리오·인증. 동기 DB 호출은 스레드풀로</p></div>
+        <span class="flow__arrow" aria-hidden="true">→</span>
+        <div class="flow__node"><small>DB</small><b>PostgreSQL</b><p>stock_price_cache, 주문, 사용자, 뉴스 분석 결과</p></div>
+        <span class="flow__arrow" aria-hidden="true">←</span>
+        <div class="flow__node"><small>BACKGROUND</small><b>동기화·체결 루프</b><p>30초마다 토스 시세 → 캐시, 미체결 주문 체결, 가격 알림 생성</p></div>
+      </div>
+      <p class="flow-note">외부: 토스증권 Open API(시세·호가·랭킹), 뉴스 API, LLM API(Claude · Gemini · CLOVA), Firebase Auth</p>
+    </section>
+
+    <section id="decisions" class="case-section container">
+      <h2><span>04</span>기술 결정 — 왜 이렇게 했나</h2>
+      <p class="lead">각 결정의 상황, 선택, 그리고 감수한 단점을 함께 적었습니다.</p>
+
+      <article class="decision">
+        <h3>시세를 요청마다 받지 않고 캐시 테이블에서 읽는다</h3>
+        <dl>
+          <div><dt>CONTEXT</dt><dd>목록·랭킹·상세 요청이 올 때마다 토스 API를 기다려 응답이 느리고, 호출이 몰리면 429가 났다.</dd></div>
+          <div class="is-key"><dt>DECISION</dt><dd>백그라운드 작업이 30초마다 상위 100종목은 랭킹 1회, 나머지는 개별 조회로 <code>stock_price_cache</code>를 채우고, API는 이 테이블만 읽는다.</dd></div>
+          <div><dt>TRADE-OFF</dt><dd>목록의 시세는 최대 30초 늦을 수 있다. 종목 상세 화면은 3초마다 현재가를 따로 받아 보완한다.</dd></div>
+        </dl>
+      </article>
+
+      <article class="decision">
+        <h3>외부 API 클라이언트를 하나로 묶고 스스로 회복하게 한다</h3>
+        <dl>
+          <div><dt>CONTEXT</dt><dd>호출마다 새로 연결했고, 같은 키로 새 토큰을 받으면 토스가 이전 토큰을 폐기해 401이 섞였다.</dd></div>
+          <div class="is-key"><dt>DECISION</dt><dd>httpx 클라이언트 하나를 공유하고 동시 요청을 5개로 제한, 429면 잠시 물러났다가 재시도, 401이면 토큰을 한 번만 갱신.</dd></div>
+          <div><dt>TRADE-OFF</dt><dd>동시 요청 수를 제한한 만큼 한 회차 동기화에 걸리는 시간은 길어진다.</dd></div>
+        </dl>
+      </article>
+
+      <article class="decision">
+        <h3>첫 화면에 필요 없는 코드는 나중에 받는다</h3>
+        <dl>
+          <div><dt>CONTEXT</dt><dd>차트 라이브러리와 Firebase SDK가 첫 화면 번들에 모두 들어 있었다. Firebase는 구글 로그인에만 쓴다.</dd></div>
+          <div class="is-key"><dt>DECISION</dt><dd>페이지 단위로 코드를 나누고, 차트는 해당 페이지에서만, Firebase는 로그인 화면·모달이 열릴 때 받는다.</dd></div>
+          <div><dt>TRADE-OFF</dt><dd>버튼을 누른 뒤 받으면 팝업이 차단될 수 있어, 로그인 화면이 열리는 시점에 미리 받아 둔다.</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section id="troubleshooting" class="case-section container">
+      <h2><span>05</span>문제 해결 — 증상에서 재발 방지까지</h2>
+      <p class="lead">실제로 겪고 커밋으로 남긴 문제들입니다.</p>
+
+      <article class="trouble">
+        <h3>① 같은 호가 잔량으로 여러 주문이 체결됨</h3>
+        <ol>
+          <li><b>SYMPTOM</b>미체결 지정가 주문 여러 개가 실제 호가 잔량보다 많이 체결됐다.</li>
+          <li><b>CAUSE</b>체결 루프가 주문마다 같은 호가 잔량을 기준으로 판단했다.</li>
+          <li><b>ACTION</b>같은 회차 안에서 체결한 수량만큼 호가 잔량을 차감하고 다음 주문을 판단한다.</li>
+          <li><b>PREVENT</b>체결 판단이 회차 단위 잔량 상태를 공유하므로 같은 잔량을 두 번 쓰지 않는다.</li>
+        </ol>
+      </article>
+
+      <article class="trouble">
+        <h3>② 요청 하나가 서버 전체를 멈춤</h3>
+        <ol>
+          <li><b>SYMPTOM</b>DB 조회가 걸리는 동안 다른 요청과 체결·시세 루프가 함께 기다리는 구조였다.</li>
+          <li><b>CAUSE</b><code>async</code> 함수 안의 동기 DB 호출이 이벤트 루프 전체를 막았다.</li>
+          <li><b>ACTION</b>체결·시세 루프, 일봉 캐시, 주문·종목·알림 라우터의 동기 호출을 스레드로 옮겼다.</li>
+          <li><b>PREVENT</b>async 라우트에서 동기 DB 조회는 스레드풀로 넘기는 규칙으로 이후 코드(AI 분석 등)도 정리했다.</li>
+        </ol>
+      </article>
+
+      <article class="trouble">
+        <h3>③ 랭킹 조회 한 번 실패로 목록과 뉴스 탭이 비어 버림</h3>
+        <ol>
+          <li><b>SYMPTOM</b>거래대금 순 목록과 뉴스 탭이 통째로 빈 화면이 됐다.</li>
+          <li><b>CAUSE</b>랭킹 API가 한 회차 실패하면 전 종목의 거래대금·순위를 null로 덮어썼다.</li>
+          <li><b>ACTION</b>실패한 회차에는 현재가·등락률·거래량만 갱신하고 거래대금·순위는 기존 값을 유지한다.</li>
+          <li><b>PREVENT</b>일봉 조회 실패도 이전 행을 유지하고, 실패는 빈 목록 대신 502로 알린다.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section id="result" class="case-section container">
+      <h2><span>06</span>결과</h2>
+      <p class="lead">측정한 값은 측정 조건과 함께, 측정하지 않은 개선은 구조 변화로 적었습니다.</p>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric__value"><s>210.9KB</s>87.7KB</div>
+          <p>첫 화면 JavaScript, 약 58% 감소</p>
+          <small>측정: Vite 프로덕션 빌드의 gzip 크기</small>
+        </div>
+        <div class="metric">
+          <div class="metric__value">N회 → 1회</div>
+          <p>포트폴리오 조회 시 보유 종목마다 하던 종목 조회를 조인 한 번으로</p>
+          <small>자산 추이 일봉·종목 상세 호출은 동시 요청으로 변경</small>
+        </div>
+        <div class="metric">
+          <div class="metric__value">보안</div>
+          <p>PyJWT·bcrypt로 교체(기존 토큰·해시 호환), 비밀번호 8~64자 검증, 구글 로그인은 인증된 이메일만 기존 계정에 연결</p>
+        </div>
+        <div class="metric">
+          <div class="metric__value">접근성</div>
+          <p>클릭되는 div를 button으로, 전역 포커스 링, 대비 보강, 되돌리기 어려운 행동 앞 확인 단계</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section container">
+      <nav class="case-next" aria-label="다른 Case Study">
+        <a href="../index.html#projects"><small>← 목록으로</small><b>전체 프로젝트</b></a>
+        <a href="schedule.html"><small>다음 Case Study →</small><b>친구 스케줄 매칭</b></a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year"></span> 김만기. All rights reserved.</p>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>

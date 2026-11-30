@@ -65,7 +65,18 @@
               <small>모의 자산 · 실시간</small>
               <strong class="hx__price" data-base="10482300">10,482,300원</strong>
               <span class="hx__delta is-up">▲ 0.00%</span>
-              <svg viewBox="0 0 120 36" preserveAspectRatio="none"><path class="hx__spark" d="M0 30 L120 30" /></svg>
+              <svg viewBox="0 0 120 40" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="hxArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="currentColor" stop-opacity="0.28" />
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <line class="hx__base" x1="0" x2="120" y1="20" y2="20" />
+                <path class="hx__area" d="" fill="url(#hxArea)" />
+                <path class="hx__spark" d="" />
+              </svg>
+              <span class="hx__dot"></span>
             </div>
           </div>
 

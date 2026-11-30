@@ -75,27 +75,71 @@ if (hero && !reduceMotion) {
   const deltaEl = hero.querySelector('.hx__delta');
   const spark = hero.querySelector('.hx__spark');
   if (ticker && priceEl) {
+    // 자산 값이 바뀌면 그래프가 왼쪽으로 흐르며 새 값까지 이어지고, 숫자도 같은 속도로 따라간다
+    const area = hero.querySelector('.hx__area');
+    const baseLine = hero.querySelector('.hx__base');
+    const dot = hero.querySelector('.hx__dot');
+    const svg = spark.ownerSVGElement;
+    const W = 120, H = 40, N = 30, STEP = 1300;
     const base = Number(priceEl.dataset.base);
-    let price = base;
-    const pts = Array.from({ length: 24 }, () => base);
-    const draw = () => {
-      const min = Math.min(...pts), max = Math.max(...pts), span = max - min || 1;
-      spark.setAttribute('d', pts.map((p, i) => `${i ? 'L' : 'M'}${(i / (pts.length - 1)) * 120} ${32 - ((p - min) / span) * 28}`).join(' '));
-    };
-    draw();
-    setInterval(() => {
-      const prev = price;
-      price = Math.max(base * 0.95, Math.round((price + (Math.random() - 0.47) * base * 0.004) / 100) * 100);
-      pts.push(price); pts.shift(); draw();
-      const pct = ((price - base) / base) * 100;
-      priceEl.textContent = price.toLocaleString('ko-KR') + '원';
+
+    // 처음 그래프는 기준값 근처에서 출발
+    const pts = [base];
+    for (let i = 1; i < N; i++) pts.push(pts[i - 1] + (Math.random() - 0.48) * base * 0.003);
+    let from = pts[N - 1], to = from, shown = from;
+    let lo = Math.min(base, ...pts), hi = Math.max(base, ...pts);
+    let t0 = performance.now();
+
+    const fmt = (v) => Math.round(v / 100) * 100;
+    const setText = (v) => {
+      const pct = ((v - base) / base) * 100;
+      priceEl.textContent = fmt(v).toLocaleString('ko-KR') + '원';
       deltaEl.textContent = `${pct >= 0 ? '▲' : '▼'} ${Math.abs(pct).toFixed(2)}%`;
       deltaEl.className = 'hx__delta ' + (pct >= 0 ? 'is-up' : 'is-down');
       ticker.classList.toggle('down', pct < 0);
+    };
+
+    const frame = (now) => {
+      const p = Math.min(1, (now - t0) / STEP);
+      const e = 1 - Math.pow(1 - p, 3);            // easeOutCubic
+      shown = from + (to - from) * e;
+
+      // 점들은 왼쪽으로 한 칸씩 흐르고, 마지막 점(현재 값)은 오른쪽 끝에 고정
+      const all = pts.concat(shown);
+      // 세로 범위도 부드럽게 따라감 (기준선 포함)
+      const tLo = Math.min(base, ...all), tHi = Math.max(base, ...all);
+      lo += (tLo - lo) * 0.08; hi += (tHi - hi) * 0.08;
+      const pad = (hi - lo) * 0.15 || base * 0.001;
+      const y = (v) => H - 4 - ((v - (lo - pad)) / (hi - lo + pad * 2)) * (H - 8);
+      const dx = W / (N - 1);
+
+      const xy = all.map((v, j) => [j === N ? W : W - (N - j) * dx + (1 - e) * dx, y(v)]);
+      const line = xy.map(([x, yy], i) => `${i ? 'L' : 'M'}${x.toFixed(2)} ${yy.toFixed(2)}`).join(' ');
+      spark.setAttribute('d', line);
+      area.setAttribute('d', `${line} L${W} ${H} L${xy[0][0].toFixed(2)} ${H} Z`);
+      const by = y(base).toFixed(2);
+      baseLine.setAttribute('y1', by); baseLine.setAttribute('y2', by);
+
+      const [lx, ly] = xy[N];
+      const sr = svg.getBoundingClientRect(), tr = ticker.getBoundingClientRect();
+      const sx = ticker.offsetWidth / (tr.width || 1);   // 부모 transform 보정
+      dot.style.setProperty('--dx', `${(sr.left - tr.left) * sx + (lx / W) * svg.clientWidth}px`);
+      dot.style.setProperty('--dy', `${(sr.top - tr.top) * sx + (ly / H) * svg.clientHeight}px`);
+      setText(shown);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+
+    setInterval(() => {
+      // 지난 값을 확정하고 다음 목표값을 정함
+      pts.push(to); pts.shift();
+      from = to;
+      to = Math.max(base * 0.95, Math.min(base * 1.08, to + (Math.random() - 0.47) * base * 0.004));
+      t0 = performance.now();
       priceEl.classList.remove('flash-up', 'flash-down');
       void priceEl.offsetWidth;
-      priceEl.classList.add(price >= prev ? 'flash-up' : 'flash-down');
-    }, 1300);
+      priceEl.classList.add(to >= from ? 'flash-up' : 'flash-down');
+    }, STEP);
   }
 
   // 캘린더: 가능한 날을 골라 초대 보내기

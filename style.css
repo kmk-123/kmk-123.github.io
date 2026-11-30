@@ -365,9 +365,19 @@ a.card__thumb { cursor: pointer; }
 .hx__delta { font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .hx__delta.is-up { color: #e5484d; }
 .hx__delta.is-down { color: #2f6bff; }
-.hx__ticker svg { display: block; width: 100%; height: 36px; margin-top: 4px; }
-.hx__spark { fill: none; stroke: #e5484d; stroke-width: 2; stroke-linejoin: round; transition: d 0.6s ease; }
-.hx__ticker.down .hx__spark { stroke: #2f6bff; }
+.hx__ticker { --chart: #e5484d; }
+.hx__ticker.down { --chart: #2f6bff; }
+.hx__chart { position: relative; }
+.hx__ticker svg { display: block; width: 100%; height: 44px; margin-top: 6px; overflow: hidden; color: var(--chart); }
+.hx__spark { fill: none; stroke: var(--chart); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; transition: stroke 0.4s; }
+.hx__area { transition: color 0.4s; }
+.hx__base { stroke: #c7cad3; stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.hx__dot {
+  position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+  background: var(--chart); box-shadow: 0 0 0 4px color-mix(in srgb, var(--chart) 25%, transparent);
+  left: var(--dx, 100%); top: var(--dy, 50%); transition: background 0.4s;
+}
+.hx__ticker .hx__dot { position: absolute; }
 
 .hx__icon {
   left: 38%; top: -2%; width: 21%; height: auto; border-radius: 22%;

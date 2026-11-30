@@ -182,6 +182,38 @@ a.card__thumb { cursor: pointer; }
   filter: drop-shadow(0 12px 20px rgba(120, 90, 20, 0.22));
 }
 .card:hover .thumb--app img { transform: scale(1.05) rotate(-2deg); }
+
+/* 모바일 앱: 캘린더 화면 목업 */
+.thumb--cal {
+  background:
+    radial-gradient(circle at 75% 15%, rgba(255, 255, 255, 0.65), transparent 55%),
+    linear-gradient(135deg, #d9f0ff 0%, #d8e4ff 50%, #e8dcff 100%);
+  place-items: end center;
+}
+.phone {
+  width: 38%; height: 88%; padding: 10px 9px 0;
+  background: #fff; border-radius: 16px 16px 0 0;
+  box-shadow: 0 -6px 28px rgba(60, 60, 140, 0.18);
+  display: flex; flex-direction: column; gap: 7px;
+  color: #222; font-size: 9px;
+  transform: translateY(6px); transition: transform 0.4s ease;
+}
+.card:hover .phone { transform: translateY(0); }
+.phone__head { color: #8a8f99; }
+.phone__head b { display: block; color: #111; font-size: 11px; }
+.phone__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.phone__grid i { aspect-ratio: 1; border-radius: 4px; background: #f1f2f5; }
+.phone__grid .busy { background: #ffd9d6; }
+.phone__grid .free { background: #d6f2dc; }
+.phone__grid .pick { background: #2f5bff; }
+.phone__friends { display: flex; flex-wrap: wrap; gap: 3px; }
+.phone__friends span { padding: 2px 5px; border-radius: 999px; font-size: 8px; }
+.phone__friends .ok { background: #e3f6e7; color: #1d7a36; }
+.phone__friends .no { background: #fde8e6; color: #b3362b; }
+.phone__btn {
+  margin-top: auto; margin-bottom: 10px; padding: 5px 0; border-radius: 7px;
+  background: #2f5bff; color: #fff; text-align: center; font-weight: 700; font-size: 9px;
+}
 .card__body { padding: 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .card__body h3 { font-size: 1.15rem; }
 .card__body p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }

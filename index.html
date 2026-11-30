@@ -36,7 +36,7 @@
         개발자 김만기입니다.
       </h1>
       <p class="hero__desc">
-        주식 모의투자 웹 서비스와 레시피 추천 Android 앱을 팀으로 만들며
+        주식 모의투자 웹 서비스와 레시피 추천 Android 앱은 팀으로, 친구 일정 매칭 앱은 혼자 만들며
         프론트엔드부터 백엔드, 배포 자동화까지 직접 맡아 왔습니다.
       </p>
       <div class="hero__cta">
@@ -82,13 +82,13 @@
         <div class="skills__group">
           <h3>Mobile</h3>
           <ul class="tags">
-            <li>React Native</li><li>Expo</li><li>Android (Gradle)</li>
+            <li>React Native</li><li>Expo · EAS</li><li>Zustand</li><li>Android (Gradle)</li>
           </ul>
         </div>
         <div class="skills__group">
           <h3>Backend</h3>
           <ul class="tags">
-            <li>Python FastAPI</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Firebase Auth</li>
+            <li>Python FastAPI</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Firebase (Auth · Firestore · FCM · Functions)</li>
           </ul>
         </div>
         <div class="skills__group">
@@ -159,6 +159,41 @@
             </div>
           </div>
         </article>
+
+        <article class="card" data-category="mobile">
+          <a class="card__thumb thumb--cal" href="https://github.com/kmk-123/app-programming-ai" target="_blank" rel="noopener" aria-label="친구 스케줄 매칭 GitHub 보기">
+            <div class="phone" aria-hidden="true">
+              <div class="phone__head">6월 <b>모임 잡기</b></div>
+              <div class="phone__grid">
+                <i></i><i></i><i class="busy"></i><i></i><i></i><i class="busy"></i><i></i>
+                <i></i><i class="busy"></i><i></i><i></i><i class="free"></i><i class="pick"></i><i></i>
+                <i></i><i></i><i class="busy"></i><i></i><i class="free"></i><i></i><i></i>
+              </div>
+              <div class="phone__friends">
+                <span class="ok">지민 ✓</span><span class="ok">서준 ✓</span><span class="no">하린 ✕</span>
+              </div>
+              <div class="phone__btn">초대 보내기</div>
+            </div>
+            <span class="thumb__cta">GitHub에서 보기 →</span>
+          </a>
+          <div class="card__body">
+            <p class="card__meta">개인 프로젝트 · 2026.05 — 2026.06 · Android</p>
+            <h3>친구 스케줄 매칭</h3>
+            <p>각자의 일정을 등록해두면 날짜별로 시간이 되는 친구를 한눈에 보여주고, 초대·응답·채팅까지 이어지는 약속 잡기 앱. 기획부터 배포까지 혼자 맡았습니다.</p>
+            <ul class="card__role">
+              <li>고정(매주 반복)·일회성 일정 등록과 월간 캘린더, 날짜 선택 시 친구별 가능 여부 자동 표시</li>
+              <li>초대 수락/거절/보류와 사유 입력, Cloud Functions + FCM으로 초대자에게 푸시 알림</li>
+              <li>수락한 사람끼리 채팅방 자동 생성, Firestore 실시간 메시지와 보안 규칙 설계</li>
+              <li>화면·상태·도메인·데이터를 나눈 계층 구조와 Zustand 상태 관리</li>
+              <li>main 푸시 시 EAS로 APK 빌드 → GitHub Releases·Firebase App Distribution 자동 배포</li>
+            </ul>
+            <ul class="tags tags--sm"><li>React Native</li><li>Expo</li><li>Zustand</li><li>Firebase</li><li>Cloud Functions</li><li>GitHub Actions</li></ul>
+            <div class="card__links">
+              <a href="https://github.com/kmk-123/app-programming-ai" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://github.com/kmk-123/app-programming-ai/releases/latest" target="_blank" rel="noopener">APK 다운로드 ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -171,6 +206,13 @@
           <div>
             <h3>모이고 (Moigo) · 팀 프로젝트</h3>
             <p>AI 뉴스 분석 기반 주식 모의투자 웹 서비스 개발 (React · FastAPI)</p>
+          </div>
+        </li>
+        <li>
+          <time>2026.05 — 2026.06</time>
+          <div>
+            <h3>친구 스케줄 매칭 · 개인 프로젝트</h3>
+            <p>친구와 빈 시간을 맞춰 약속을 잡는 Android 앱 1인 개발 (React Native · Firebase)</p>
           </div>
         </li>
         <li>

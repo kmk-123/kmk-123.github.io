@@ -44,6 +44,31 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
+// 시연 영상 팝업
+const dialog = document.getElementById('videoDialog');
+if (dialog && typeof dialog.showModal === 'function') {
+  const video = dialog.querySelector('video');
+  const title = dialog.querySelector('h2');
+  const fallback = dialog.querySelector('.video-dialog__fallback');
+  const close = () => dialog.close();
+
+  document.querySelectorAll('[data-video]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      fallback.hidden = true;
+      fallback.querySelector('a').href = el.dataset.video;
+      title.textContent = el.dataset.title || '시연 영상';
+      video.src = el.dataset.video;
+      dialog.showModal();
+      video.play().catch(() => {});
+    });
+  });
+  video.addEventListener('error', () => { fallback.hidden = false; });
+  dialog.querySelector('[data-close]').addEventListener('click', close);
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
+  dialog.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
+}
+
 // 현재 섹션에 맞춰 메뉴 강조
 const links = document.querySelectorAll('.nav__links a[href^="#"]');
 if (links.length) {

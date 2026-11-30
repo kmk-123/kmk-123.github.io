@@ -28,27 +28,37 @@
 
   <main id="main">
     <!-- Hero: 누구인가 / 무엇을 했나 / 어떤 증거가 있나 -->
-    <section id="top" class="hero container">
-      <p class="hero__eyebrow">Full-stack · Web &amp; Mobile Developer</p>
-      <h1 class="hero__title">
-        외부 API와 실시간 데이터를<br />
-        <span class="accent">멈추지 않는 서비스</span>로 만드는<br />
-        개발자 김만기입니다.
-      </h1>
-      <p class="hero__desc">
-        증권사 시세로 주문을 체결하는 웹 서비스, 냉장고 재료로 요리를 추천하는 앱,
-        친구와 빈 시간을 맞추는 앱을 만들었습니다. 화면부터 서버·배포까지 맡고,
-        문제를 만나면 원인과 해결 과정을 기록으로 남깁니다.
-      </p>
-      <div class="hero__cta">
-        <a href="#projects" class="btn btn--primary">프로젝트 Case Study 보기</a>
-        <a href="https://github.com/kmk-123" target="_blank" rel="noopener" class="btn btn--ghost">GitHub ↗</a>
+    <section id="top" class="hero hero--split container">
+      <div class="hero__text">
+        <p class="hero__eyebrow">Full-stack · Web &amp; Mobile Developer</p>
+        <h1 class="hero__title">
+          화면에서 시작해<br />
+          <span class="accent">서버와 배포까지</span><br />
+          만드는 김만기입니다.
+        </h1>
+        <p class="hero__desc">주식 모의투자 웹, 레시피 추천 앱, 약속 잡기 앱을 만들었습니다.</p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">프로젝트 보기</a>
+          <a href="https://github.com/kmk-123" target="_blank" rel="noopener" class="btn btn--ghost">GitHub ↗</a>
+        </div>
       </div>
-      <ul class="proof" aria-label="주요 성과">
-        <li><b>210.9KB → 87.7KB</b>모이고 첫 화면 JS (gzip)</li>
-        <li><b>APK 자동 배포 2개 앱</b>main 푸시 → 빌드 → 배포</li>
-        <li><b>1인 기획·개발 1개 앱</b>ADR로 기술 결정 기록</li>
-      </ul>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="browser hero__browser">
+          <div class="browser__bar"><i></i><i></i><i></i><span>moigo · AI 추천</span></div>
+          <div class="browser__view"><img src="images/moigo.webp" alt="" /></div>
+        </div>
+        <div class="phone hero__phone">
+          <div class="phone__head">6월 <b>모임 잡기</b></div>
+          <div class="phone__grid">
+            <i></i><i></i><i class="busy"></i><i></i><i></i><i class="busy"></i><i></i>
+            <i></i><i class="busy"></i><i></i><i></i><i class="free"></i><i class="pick"></i><i></i>
+            <i></i><i></i><i class="busy"></i><i></i><i class="free"></i><i></i><i></i>
+          </div>
+          <div class="phone__friends"><span class="ok">지민 ✓</span><span class="ok">서준 ✓</span><span class="no">하린 ✕</span></div>
+          <div class="phone__btn">초대 보내기</div>
+        </div>
+        <img class="hero__icon" src="images/yorijori-icon.webp" alt="" />
+      </div>
     </section>
 
     <!-- Projects -->
@@ -56,12 +66,12 @@
       <h2 class="section__title"><span>01</span> 프로젝트</h2>
       <div class="projects">
         <article class="card">
-          <a class="card__thumb thumb--web" href="demo/moigo/" aria-label="모이고 실제 화면 둘러보기">
+          <a class="card__thumb thumb--web" href="case/moigo.html" aria-label="모이고 Case Study 읽기">
             <div class="browser" aria-hidden="true">
               <div class="browser__bar"><i></i><i></i><i></i><span>moigo · AI 추천</span></div>
               <div class="browser__view"><img src="images/moigo.webp" alt="" loading="lazy" /></div>
             </div>
-            <span class="thumb__cta">화면 둘러보기 →</span>
+            <span class="thumb__cta">Case Study →</span>
           </a>
           <div class="card__body">
             <p class="card__meta">팀 프로젝트(3명) · 2026.09 — 2026.11 · 웹</p>
@@ -74,14 +84,13 @@
             <ul class="tags tags--sm"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li><li>LLM API</li></ul>
             <div class="card__links">
               <a href="case/moigo.html" class="card__case">Case Study 읽기 →</a>
-              <a href="demo/moigo/" class="card__demo">화면 둘러보기</a>
               <a href="https://github.com/puri0822-new/moigo" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
           </div>
         </article>
 
         <article class="card">
-          <a class="card__thumb thumb--cal" href="case/schedule.html" aria-label="친구 스케줄 매칭 Case Study 읽기">
+          <a class="card__thumb thumb--cal" href="videos/schedule.mp4" data-video="videos/schedule.mp4" data-title="친구 스케줄 매칭 시연 영상" aria-label="친구 스케줄 매칭 시연 영상 보기">
             <div class="phone" aria-hidden="true">
               <div class="phone__head">6월 <b>모임 잡기</b></div>
               <div class="phone__grid">
@@ -94,7 +103,7 @@
               </div>
               <div class="phone__btn">초대 보내기</div>
             </div>
-            <span class="thumb__cta">Case Study →</span>
+            <span class="thumb__cta">▶ 시연 영상</span>
           </a>
           <div class="card__body">
             <p class="card__meta">개인 프로젝트(1인) · 2026.05 — 2026.06 · Android</p>
@@ -107,6 +116,7 @@
             <ul class="tags tags--sm"><li>React Native</li><li>Zustand</li><li>Firebase</li><li>Cloud Functions</li></ul>
             <div class="card__links">
               <a href="case/schedule.html" class="card__case">Case Study 읽기 →</a>
+              <a href="videos/schedule.mp4" data-video="videos/schedule.mp4" data-title="친구 스케줄 매칭 시연 영상" class="card__demo">▶ 시연 영상</a>
               <a href="https://github.com/kmk-123/app-programming-ai" target="_blank" rel="noopener">GitHub ↗</a>
               <a href="https://github.com/kmk-123/app-programming-ai/releases/latest" target="_blank" rel="noopener">APK ↗</a>
             </div>
@@ -114,9 +124,9 @@
         </article>
 
         <article class="card">
-          <a class="card__thumb thumb--app" href="demo/yorijori/" aria-label="요리조리 앱 직접 눌러보기">
+          <a class="card__thumb thumb--app" href="demo/yorijori/" aria-label="요리조리 데모 버전 체험하기">
             <img src="images/yorijori-icon.webp" alt="" loading="lazy" />
-            <span class="thumb__cta">앱 직접 눌러보기 →</span>
+            <span class="thumb__cta">데모 버전 체험 →</span>
           </a>
           <div class="card__body">
             <p class="card__meta">팀 프로젝트(4명) · 2026.03 — 2026.06 · Android</p>
@@ -129,7 +139,7 @@
             <ul class="tags tags--sm"><li>React Native</li><li>Expo</li><li>Express</li><li>AWS</li><li>GitHub Actions</li></ul>
             <div class="card__links">
               <a href="case/yorijori.html" class="card__case">Case Study 읽기 →</a>
-              <a href="demo/yorijori/" class="card__demo">앱 눌러보기</a>
+              <a href="demo/yorijori/" class="card__demo">데모 버전 체험</a>
               <a href="https://github.com/puri0822/FRAME_-" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
           </div>
@@ -137,39 +147,61 @@
       </div>
     </section>
 
-    <!-- Skills: 어디에 썼는지 -->
+    <!-- Skills: 어떤 기술로 무엇을 만들었나 -->
     <section id="skills" class="section container reveal">
-      <h2 class="section__title"><span>02</span> 기술 스택</h2>
-      <ul class="skill-rows">
+      <h2 class="section__title"><span>02</span> 기술로 만든 것</h2>
+      <ul class="built">
         <li>
-          <h3>FRONTEND</h3>
-          <p class="stack">React · TypeScript · Vite</p>
-          <p>페이지별 코드 분할, 폴링 제어, 키보드 접근성 — <a href="case/moigo.html">모이고</a></p>
+          <h3>React · TypeScript · Vite</h3>
+          <ul>
+            <li><a href="case/moigo.html">모이고</a> 실시간 시세·호가를 보며 주문하는 거래 화면과 캔들 차트</li>
+            <li><a href="case/moigo.html">모이고</a> 이슈별로 묶은 뉴스 탭, 커뮤니티 피드</li>
+          </ul>
         </li>
         <li>
-          <h3>MOBILE</h3>
-          <p class="stack">React Native · Expo · Zustand</p>
-          <p>4계층 구조, 실시간 구독 해제 관리 — <a href="case/schedule.html">스케줄 매칭</a>, <a href="case/yorijori.html">요리조리</a></p>
+          <h3>React Native · Expo</h3>
+          <ul>
+            <li><a href="case/schedule.html">스케줄 매칭</a> 친구 가능 여부가 표시되는 캘린더, 초대 수신함, 채팅</li>
+            <li><a href="case/yorijori.html">요리조리</a> 냉장고 재료 관리와 재료로 레시피 찾기</li>
+          </ul>
         </li>
         <li>
-          <h3>BACKEND</h3>
-          <p class="stack">FastAPI · PostgreSQL · Node.js/Express</p>
-          <p>시세 캐시 동기화, 주문 체결 루프, JWT 인증 — <a href="case/moigo.html">모이고</a></p>
+          <h3>Zustand</h3>
+          <ul>
+            <li><a href="case/schedule.html">스케줄 매칭</a> 인증·일정·친구·초대·채팅 상태를 기능별 store로 분리</li>
+          </ul>
         </li>
         <li>
-          <h3>FIREBASE</h3>
-          <p class="stack">Auth · Firestore · FCM · Cloud Functions</p>
-          <p>보안 규칙, 초대 푸시 알림, 실시간 채팅 — <a href="case/schedule.html">스케줄 매칭</a></p>
+          <h3>FastAPI · PostgreSQL</h3>
+          <ul>
+            <li><a href="case/moigo.html">모이고</a> 호가 기반 주문 체결과 미체결 지정가 처리</li>
+            <li><a href="case/moigo.html">모이고</a> 30초마다 갱신되는 시세 캐시, 회원가입·로그인 API</li>
+          </ul>
         </li>
         <li>
-          <h3>INFRA · CI</h3>
-          <p class="stack">GitHub Actions · EAS · AWS EC2 · Lambda</p>
-          <p>푸시하면 APK 빌드·배포, 비밀값은 Secrets로 주입 — <a href="case/yorijori.html">요리조리</a>, <a href="case/schedule.html">스케줄 매칭</a></p>
+          <h3>Firebase</h3>
+          <ul>
+            <li><a href="case/schedule.html">스케줄 매칭</a> 실시간 채팅, 초대 푸시 알림(FCM · Cloud Functions)</li>
+            <li><a href="case/moigo.html">모이고</a> 구글 로그인</li>
+          </ul>
         </li>
         <li>
-          <h3>AI</h3>
-          <p class="stack">LLM API (Claude · Gemini · CLOVA)</p>
-          <p>뉴스 이슈 묶음과 호재/악재 판단 — <a href="case/moigo.html">모이고</a></p>
+          <h3>Node.js · Express</h3>
+          <ul>
+            <li><a href="case/yorijori.html">요리조리</a> AI 채팅 기록 저장과 로그인 사용자 동기화</li>
+          </ul>
+        </li>
+        <li>
+          <h3>LLM API</h3>
+          <ul>
+            <li><a href="case/moigo.html">모이고</a> 뉴스를 읽고 호재/악재를 판단하는 AI 배지</li>
+          </ul>
+        </li>
+        <li>
+          <h3>GitHub Actions · EAS</h3>
+          <ul>
+            <li><a href="case/yorijori.html">요리조리</a> · <a href="case/schedule.html">스케줄 매칭</a> 푸시하면 APK가 빌드되어 배포되는 파이프라인</li>
+          </ul>
         </li>
       </ul>
     </section>
@@ -180,28 +212,7 @@
       <p class="about__lead">
         "기능이 된다"에서 멈추지 않고, 느리거나 깨지는 지점을 찾아 원인부터 고치는 개발자입니다.
       </p>
-      <ul class="work-way">
-        <li>
-          <h3>IDENTITY</h3>
-          <strong>외부 API와 실시간 데이터</strong>
-          <p>증권사 시세, Firestore 실시간 구독처럼 내가 통제할 수 없는 데이터를 안정적으로 다루는 일에 관심이 많습니다.</p>
-        </li>
-        <li>
-          <h3>METHOD</h3>
-          <strong>증상 → 원인 → 해결 → 재발 방지</strong>
-          <p>버그를 고치면 커밋 메시지에 무엇이 왜 깨졌고 어떻게 막았는지 적습니다. 이 사이트의 Case Study도 그 기록에서 나왔습니다.</p>
-        </li>
-        <li>
-          <h3>COLLABORATION</h3>
-          <strong>팀 2번, 혼자 1번</strong>
-          <p>팀에서는 프론트·백엔드·배포를 나눠 맡았고, 혼자 만든 앱에서는 기획서·WBS·ADR로 결정 과정을 남겼습니다.</p>
-        </li>
-        <li>
-          <h3>GROWTH</h3>
-          <strong>기능 구현에서 품질까지</strong>
-          <p>첫 팀 프로젝트에서는 기능과 배포 자동화에 집중했고, 다음 프로젝트에서는 성능·보안·접근성 개선까지 맡았습니다.</p>
-        </li>
-      </ul>
+      <p class="about__short">팀 프로젝트 2개와 1인 프로젝트 1개를 하며 화면, 서버, 배포 자동화를 맡았습니다.</p>
       <ul class="about__facts about__facts--row">
         <li><span>학력</span>신구대학교 컴퓨터소프트웨어과</li>
         <li><span>주력</span>React · TypeScript · FastAPI · React Native</li>
@@ -223,6 +234,15 @@
   <footer class="footer container">
     <p>© <span id="year"></span> 김만기. All rights reserved.</p>
   </footer>
+
+  <dialog class="video-dialog" id="videoDialog" aria-labelledby="videoDialogTitle">
+    <div class="video-dialog__head">
+      <h2 id="videoDialogTitle">시연 영상</h2>
+      <button type="button" class="video-dialog__close" data-close aria-label="영상 닫기">✕</button>
+    </div>
+    <video controls playsinline preload="metadata"></video>
+    <p class="video-dialog__fallback" hidden>이 브라우저에서 영상을 재생할 수 없습니다. <a href="#" download>영상 파일 받기</a></p>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

@@ -91,9 +91,12 @@ h1, h2, h3 { margin: 0; line-height: 1.3; }
 .btn--ghost:hover { background: var(--bg-soft); }
 
 /* ===== Sections ===== */
-.section { padding: 80px 24px; border-top: 1px solid var(--border); }
-.section__title { font-size: 1.6rem; font-weight: 800; margin-bottom: 40px; letter-spacing: -0.02em; }
-.section__title span { color: var(--accent); font-size: 0.9rem; margin-right: 10px; vertical-align: middle; }
+.section { padding: 88px 24px; border-top: 1px solid var(--border); }
+.section__title { font-size: clamp(1.6rem, 2.8vw, 2rem); font-weight: 800; margin-bottom: 36px; letter-spacing: -0.03em; }
+.section__title span { color: var(--accent); font-size: 0.85rem; margin-right: 10px; vertical-align: middle; }
+/* 뒤쪽 짧은 섹션은 여백을 줄여 무게를 덜어낸다 */
+#about, #contact { padding-top: 64px; padding-bottom: 64px; }
+#about .section__title, #contact .section__title { margin-bottom: 24px; }
 
 /* About */
 .about { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; }
@@ -215,7 +218,7 @@ a.card__thumb { cursor: pointer; }
   background: #2f5bff; color: #fff; text-align: center; font-weight: 700; font-size: 9px;
 }
 .card__body { padding: 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-.card__body h3 { font-size: 1.15rem; }
+.card__body h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
 .card__body p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
 .card__meta { font-size: 0.8rem !important; color: var(--accent) !important; font-weight: 600; }
 .card__role { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
@@ -235,13 +238,15 @@ a.card__thumb { cursor: pointer; }
 
 /* Contact */
 .contact__lead { color: var(--text-muted); margin: 0 0 20px; }
-.contact__email {
-  display: inline-block; font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 800;
-  letter-spacing: -0.02em; border-bottom: 3px solid var(--accent); margin-bottom: 28px;
+.contact__links { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact__links a {
+  display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 999px;
+  border: 1px solid var(--border); font-weight: 600; font-size: 0.95rem;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
 }
-.contact__links { display: flex; gap: 24px; }
-.contact__links a { color: var(--text-muted); font-weight: 600; }
-.contact__links a:hover { color: var(--accent); }
+.contact__links a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.contact__links .contact__email { background: var(--text); color: var(--bg); border-color: var(--text); }
+.contact__links .contact__email:hover { color: var(--bg); background: var(--accent); border-color: var(--accent); }
 
 /* Footer */
 .footer { padding: 40px 24px; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
@@ -459,7 +464,7 @@ a.card__thumb { cursor: pointer; }
 /* ===== Skills: what I built with each ===== */
 .built { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
 .built > li { padding: 18px 0; border-bottom: 1px solid var(--border); }
-.built h3 { font-size: 1rem; margin-bottom: 8px; }
+.built h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
 .built ul li { position: relative; padding-left: 14px; margin-top: 4px; color: var(--text-muted); font-size: 0.92rem; }
 .built ul li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; top: 2px; }
 .built a {
@@ -506,7 +511,7 @@ a.card__thumb { cursor: pointer; }
 .skill-rows a:hover { color: var(--accent); border-color: var(--accent); }
 
 /* ===== About: how I work ===== */
-.about__lead { font-size: clamp(1.15rem, 2.4vw, 1.4rem); font-weight: 700; letter-spacing: -0.01em; margin: 0 0 28px; max-width: 720px; }
+.about__lead { font-size: clamp(1.05rem, 2vw, 1.2rem); font-weight: 700; letter-spacing: -0.01em; margin: 0 0 28px; max-width: 720px; }
 .work-way { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .work-way li { padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); }
 .work-way h3 { font-size: 0.8rem; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 6px; }

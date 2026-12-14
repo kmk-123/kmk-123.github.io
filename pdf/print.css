@@ -296,3 +296,8 @@ ul li::before { content: ''; position: absolute; left: 0; top: 0.68em; width: 1.
 .watch-pair .watch small { font-size: 7pt; }
 .phones img { height: 84mm; }
 .watch-pair { margin-top: 5mm; }
+
+/* QR 없는 링크 칸 */
+.proj--noqr { grid-template-columns: 1fr; }
+.watch--link, .watch-pair .watch--link { grid-template-columns: 1fr; }
+.watch--link a { font-size: 9pt; }

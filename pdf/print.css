@@ -253,3 +253,36 @@ ul li::before { content: ''; position: absolute; left: 0; top: 0.68em; width: 1.
 .page--end { display: flex; flex-direction: column; }
 .page--end .contact { margin-top: auto; margin-bottom: 10mm; }
 .page--end .stack th, .page--end .stack td { padding: 3.6mm 0; }
+
+/* ===== 프로젝트명 강조 ===== */
+.page[class*="c-"] .kicker { display: flex; align-items: baseline; gap: 2.5mm; }
+.page[class*="c-"] .kicker::before { align-self: center; }
+.kicker .pname { font-size: 13pt; font-weight: 800; letter-spacing: -0.03em; }
+.kicker .psec { color: var(--faint); font-weight: 600; }
+.kicker--open { margin-bottom: 4mm; }
+.kicker--open .pname { font-size: 24pt; line-height: 1.1; }
+.kicker--open::before { display: none; }
+.proj h3 { font-size: 20pt; letter-spacing: -0.035em; }
+.cover__list b { font-size: 11.6pt; }
+
+/* ===== QR · 바로 보기 ===== */
+.qr svg { display: block; width: 100%; height: auto; }
+.qr svg rect[fill="white"], .qr svg rect[fill="#ffffff"] { fill: #fff; }
+.qr svg path, .qr svg rect:not([fill="white"]) { fill: var(--ink); }
+
+.proj { display: grid; grid-template-columns: 1fr 27mm; gap: 0 7mm; }
+.proj__body { min-width: 0; }
+.watch-mini { align-self: start; margin-top: 2mm; text-align: center; }
+.watch-mini .qr { padding: 2mm; border: 0.8pt solid var(--c); border-radius: 1.5mm; }
+.watch-mini span { display: block; font-size: 7pt; color: var(--faint); margin-top: 1.5mm; }
+.links a.primary { background: var(--c); color: #fff; padding: 1mm 3mm; border-radius: 1mm; }
+
+.watch {
+  display: grid; grid-template-columns: 26mm 1fr; gap: 6mm; align-items: center;
+  margin-top: 7mm; padding: 4.5mm 5mm; border: 1pt solid var(--c); border-left-width: 3pt;
+}
+.watch .qr { width: 26mm; }
+.watch small { display: block; font-size: 7.4pt; color: var(--faint); }
+.watch b { display: block; font-size: 14pt; font-weight: 800; color: var(--c); margin: 1mm 0 1mm; letter-spacing: -0.02em; }
+.watch p { font-size: 8.8pt; color: var(--sub); }
+.watch a { display: inline-block; margin-top: 1.5mm; font-size: 8.4pt; font-weight: 700; color: var(--c); }

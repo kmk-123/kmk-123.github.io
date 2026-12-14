@@ -640,3 +640,21 @@ a.card__thumb { cursor: pointer; }
 @media (max-width: 420px) {
   .trouble ol { grid-template-columns: 1fr; }
 }
+
+/* ===== 프로젝트 3개 한 줄 ===== */
+#projects { max-width: 1160px; }
+.projects { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .projects { grid-template-columns: 1fr; max-width: 560px; } }
+
+/* ===== Case Study 홈 버튼 ===== */
+.nav__home {
+  flex: none; display: inline-flex; align-items: center; height: 34px; padding: 0 14px;
+  border-radius: 999px; background: var(--text); color: var(--bg); font-size: 0.85rem; font-weight: 700;
+}
+.nav__home::before { content: '←'; margin-right: 6px; }
+.nav__home:hover { background: var(--accent); }
+.case-hero__back {
+  display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid var(--border);
+  border-radius: 999px; font-weight: 600; color: var(--text);
+}
+.case-hero__back:hover { border-color: var(--accent); }
